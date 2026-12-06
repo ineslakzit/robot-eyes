@@ -51,3 +51,22 @@ Result: media/robot_eyes.mp4 (video of all 108 annotated frames).
 Observation for later: some boxes flicker between frames (a car detected in
 one frame, missed in the next). Real cars can't afford flicker — that's why
 3D LiDAR + tracking exist. Next: the laser (point clouds).
+
+## Day 4 — Dec 6, 2026: The laser 🔦
+
+Unpacked the LiDAR data (Velodyne HDL-64E) from the same KITTI sequence:
+108 scans, ~100k dots per scan, each dot = an exact 3D position measured
+by a bouncing laser beam.
+
+What I learned:
+- Cameras answer "WHAT is it?" but can't measure distance. A photo of a
+  photo can fool them.
+- LiDAR answers "WHERE is it, exactly?" — exact meters, works in the dark.
+- The same street I saw in photos appeared as a river of 3D dots: trees and
+  walls stack up as walls of dots, parked cars appear as blob clusters with
+  exact positions.
+- Marrying camera (what) + LiDAR (where) = "sensor fusion". That's what
+  real self-driving perception teams do, and it's the plan for stage 2D.
+
+Made: a 3D shot of one scan (media/lidar_3d.png) and a bird's-eye video of
+all 108 scans (media/lidar_flight.mp4) — the red triangle is our car.
