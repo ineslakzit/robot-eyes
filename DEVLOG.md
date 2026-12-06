@@ -30,3 +30,24 @@ First observations:
   in robot vision. Want to find out.
 
 Next: teach a computer to draw boxes around the cars (2D detection).
+
+## Day 3 — Dec 6, 2026: The eyes work 👁️
+
+Ran a pretrained Faster R-CNN brain on all 108 KITTI frames.
+
+The simple version of what happened:
+- Downloaded a brain that researchers already taught to recognize ~80 kinds
+  of objects (trained on the COCO dataset — millions of labelled photos)
+- Showed it our German street photos — it had NEVER seen them before
+- It found cars (up to 97% confident), a bus 80%, people, bicycles...
+  even half-hidden cars cut off at the edge of the photo
+
+Key insight: the brain didn't memorize our photos. It learned the IDEA of a
+car from millions of examples, then recognized cars in a brand-new place.
+That's called "transfer" — and it's why modern AI is fast to build with.
+
+Result: media/robot_eyes.mp4 (video of all 108 annotated frames).
+
+Observation for later: some boxes flicker between frames (a car detected in
+one frame, missed in the next). Real cars can't afford flicker — that's why
+3D LiDAR + tracking exist. Next: the laser (point clouds).
