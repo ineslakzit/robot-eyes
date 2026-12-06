@@ -70,3 +70,29 @@ What I learned:
 
 Made: a 3D shot of one scan (media/lidar_3d.png) and a bird's-eye video of
 all 108 scans (media/lidar_flight.mp4) — the red triangle is our car.
+
+## Day 5 — Dec 6, 2026: SENSOR FUSION 🔗 (finale)
+
+Glued camera + LiDAR together. The calibration files (the car's cheat-sheet)
+let us translate every laser dot into a pixel on the camera photo. Then for
+each box the camera brain drew, we asked: which laser dots landed inside
+this box? Their median distance = the object's distance in meters.
+
+Result: boxes that say "bus 80% | 34.8m" — WHAT + WHERE, one picture.
+That IS perception: the thing self-driving perception teams are paid to do.
+
+Bugs hit and fixed (for the record):
+- The calib file opens with a date line ("09-Jan-2012") that broke my parser
+  -> skip non-numeric lines
+- Dropped a row of a matrix too early -> P2 needs the full 4-row homogeneous
+  coordinates. Matrix sizes must match, always.
+
+Honest observation: some distances are noisy. E.g. a close parked car got
+"45.0m" because its wide box caught background dots from far behind it.
+The bus (34.8m) and person (12.2m) are spot-on. Real fusion systems fix
+this by CLUSTERING dots (keeping only the nearest group), not by taking
+a median of everything in the box. That's the "next step" if I revisit.
+
+Also learned: simple median fusion gets you 80% of the value in 50 lines of
+code. The last 20% (clustering, tracking, occlusion handling) is the part
+companies iterate on forever. I now understand WHY.
