@@ -96,3 +96,22 @@ a median of everything in the box. That's the "next step" if I revisit.
 Also learned: simple median fusion gets you 80% of the value in 50 lines of
 code. The last 20% (clustering, tracking, occlusion handling) is the part
 companies iterate on forever. I now understand WHY.
+
+## Day 6 — Dec 7, 2026: Micro-project #1 — fixing our own fusion noise 🔧
+
+Closed the loop on yesterday's documented flaw. Three versions of the
+distance math, one lesson:
+
+1. MEDIAN of all dots in the box → polluted by background (a close parked
+   car read 45.0m because the box caught the wall behind it)
+2. DENSEST cluster → WRONG. The trees/wall have more dots than the car,
+   so the "biggest crowd" was the background (70.1m, worse!)
+3. NEAREST cluster → CORRECT. Light can't pass through the car, so the
+   first crowd of dots the laser hits must be the object itself.
+   Same car now reads 17.6m — matches the photo.
+
+The lesson: in perception, physics beats statistics. "What did the laser
+hit FIRST?" is a stronger rule than "where are most dots?"
+
+Verification: frame 95 before/after — edge car 45.0m -> 17.6m,
+parked car 40.1m -> ~30m, bus 34.8m (unchanged, was already right).
